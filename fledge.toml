@@ -1,0 +1,28 @@
+# fledge.toml — project task definitions
+# Docs: https://github.com/CorvidLabs/fledge#task-runner
+# Detected project type: go
+
+[tasks]
+# Simple tasks — just a command string
+build = "go build ./..."
+test = "go test ./..."
+lint = "go vet ./..."
+fmt = "gofmt -l ."
+
+# Full task with options
+# [tasks.ci]
+# cmd = "your-test-cmd && your-lint-cmd"
+# description = "Run full CI checks"
+# deps = ["fmt"]
+# env = {}
+# dir = "."
+[lanes.ci]
+description = "Run full CI pipeline"
+steps = ["fmt", "lint", "test", "build"]
+
+[lanes.check]
+description = "Quick quality check"
+steps = [
+  { parallel = ["fmt", "lint"] },
+  "test"
+]

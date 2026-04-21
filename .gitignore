@@ -1,0 +1,10 @@
+# Binary
+fledge-example-go
+
+# IDE
+.idea/
+.vscode/
+*.swp
+
+# OS
+.DS_Store
